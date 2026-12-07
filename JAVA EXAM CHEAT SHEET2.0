@@ -1,0 +1,707 @@
+### Java Master Cheat Sheet – CCPRGG2L
+
+### Complete reference program
+
+Class name: Main.java · Standard Java syntax · Copy the entire program
+
+```java
+
+import java.util.*;
+import java.io.*;
+import java.nio.file.*;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.*;
+
+// MAIN CLASS
+public class Main {
+
+    // ==========================================
+    // 1. METHODS
+    // ==========================================
+
+    // Method 1: No parameters, no return value
+    static void displayTitle() {
+        System.out.println("STUDENT RECORD SYSTEM");
+    }
+
+    // Method 2: With parameters, no return value
+    static void greet(String name) {
+        System.out.println("Hello, " + name);
+    }
+
+    // Method 3: No parameters, with return value
+    static int getPassingGrade() {
+        return 75;
+    }
+
+    // Method 4: With parameters, with return value
+    static int calculateSum(int a, int b) {
+        return a + b;
+    }
+
+    // METHOD OVERLOADING
+    // Same method name, different parameter types
+    static double calculateSum(double a, double b) {
+        return a + b;
+    }
+
+    // ==========================================
+    // 2. RECURSION
+    // ==========================================
+
+    // A method that calls itself
+    static int factorial(int n) {
+
+        // BASE CASE: stops the recursion
+        if (n <= 1) {
+            return 1;
+        }
+
+        // RECURSIVE CASE: calls itself
+        return n * factorial(n - 1);
+    }
+
+    // ==========================================
+    // MAIN METHOD
+    // ==========================================
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        // ==========================================
+        // 3. SEQUENCE
+        // ==========================================
+
+        // Variables and instructions execute in order
+        int num1 = 10;
+        int num2 = 20;
+
+        int sum = num1 + num2;
+
+        System.out.println("Sum: " + sum);
+
+        // ==========================================
+        // 4. USER INPUT
+        // ==========================================
+
+        System.out.print("Enter student name: ");
+        String name = input.nextLine();
+
+        System.out.print("Enter student ID (4 digits): ");
+        String studentID = input.nextLine();
+
+        // ==========================================
+        // 5. REGULAR EXPRESSIONS (REGEX)
+        // ==========================================
+
+        // \\d means digit
+        // {4} means exactly four digits
+        String pattern = "\\d{4}";
+
+        // matches() checks if the entire input matches
+        if (studentID.matches(pattern)) {
+            System.out.println("Valid student ID");
+        } else {
+            System.out.println("Invalid student ID");
+        }
+
+        // ==========================================
+        // 6. SELECTION (IF-ELSE)
+        // ==========================================
+
+        System.out.print("Enter grade: ");
+        int grade = Integer.parseInt(input.nextLine());
+
+        if (grade >= 90) {
+            System.out.println("Excellent");
+        } else if (grade >= 75) {
+            System.out.println("Passed");
+        } else {
+            System.out.println("Failed");
+        }
+
+        // ==========================================
+        // 7. SWITCH
+        // ==========================================
+
+        System.out.print("Enter section (A/B/C): ");
+        String section = input.nextLine();
+
+        switch (section.toUpperCase()) {
+            case "A":
+                System.out.println("Section A");
+                break;
+
+            case "B":
+                System.out.println("Section B");
+                break;
+
+            case "C":
+                System.out.println("Section C");
+                break;
+
+            default:
+                System.out.println("Invalid section");
+        }
+
+        // ==========================================
+        // 8. ITERATION (LOOPS)
+        // ==========================================
+
+        // FOR LOOP: repeats a known number of times
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Number: " + i);
+        }
+
+        // WHILE LOOP: repeats while condition is true
+        int count = 1;
+
+        while (count <= 3) {
+            System.out.println(count);
+            count++;
+        }
+
+        // DO-WHILE: executes at least once
+        int x = 1;
+
+        do {
+            System.out.println("Value: " + x);
+            x++;
+        } while (x <= 3);
+
+        // ==========================================
+        // 9. ARRAYS
+        // ==========================================
+
+        // Stores multiple values of the same data type
+        int[] grades = {85, 90, 78, 95, 88};
+
+        // Accessing an array element
+        System.out.println("First grade: " + grades[0]);
+
+        // Updating an array element
+        grades[0] = 92;
+
+        // Displaying all array elements
+        for (int i = 0; i < grades.length; i++) {
+            System.out.println(grades[i]);
+        }
+
+        // Enhanced for loop
+        for (int g : grades) {
+            System.out.println("Grade: " + g);
+        }
+
+        // ==========================================
+        // 10. ARRAYLIST
+        // ==========================================
+
+        // Unlike arrays, ArrayLists can grow or shrink
+        ArrayList<String> students = new ArrayList<>();
+
+        // ADD: inserts an element
+        students.add("Ivan");
+        students.add("Alex");
+        students.add("John");
+
+        // GET: retrieves an element
+        System.out.println(students.get(0));
+
+        // SET: updates an element
+        students.set(1, "Mark");
+
+        // REMOVE: deletes an element
+        students.remove("John");
+
+        // SIZE: gets the number of elements
+        System.out.println("Total: " + students.size());
+
+        // LOOP through ArrayList
+        for (String student : students) {
+            System.out.println(student);
+        }
+
+        // CONTAINS: checks if element exists
+        System.out.println(students.contains("Ivan"));
+
+        // ==========================================
+        // 11. METHODS AND ARGUMENTS
+        // ==========================================
+
+        // Calling a method without parameters
+        displayTitle();
+
+        // Passing an argument to a method
+        greet(name);
+
+        // Receiving a returned value
+        int passingGrade = getPassingGrade();
+        System.out.println("Passing grade: " + passingGrade);
+
+        // Passing arguments and receiving a result
+        int result = calculateSum(10, 20);
+        System.out.println("Method sum: " + result);
+
+        // Calling the overloaded double version
+        double decimalResult = calculateSum(5.5, 2.5);
+        System.out.println("Decimal sum: " + decimalResult);
+
+        // ==========================================
+        // 12. STRING MANIPULATION
+        // ==========================================
+
+        String message = "Java Programming";
+
+        // Length of a String
+        System.out.println(message.length());
+
+        // Convert to uppercase
+        System.out.println(message.toUpperCase());
+
+        // Convert to lowercase
+        System.out.println(message.toLowerCase());
+
+        // Extract part of a String
+        System.out.println(message.substring(0, 4));
+
+        // Check if String contains text
+        System.out.println(message.contains("Java"));
+
+        // ==========================================
+        // 13. FILE HANDLING
+        // ==========================================
+
+        // File path
+        Path file = Paths.get("student.txt");
+
+        try {
+
+            // WRITING to a file
+            List<String> records = Arrays.asList(
+                "Student: " + name,
+                "Student ID: " + studentID,
+                "Grade: " + grade
+            );
+
+            Files.write(
+                file,
+                records,
+                StandardCharsets.UTF_8
+            );
+
+            System.out.println("File successfully written!");
+
+            // READING from a file
+            List<String> contents = Files.readAllLines(
+                file,
+                StandardCharsets.UTF_8
+            );
+
+            for (String line : contents) {
+                System.out.println(line);
+            }
+
+        } catch (IOException e) {
+
+            // Handles file-related errors
+            System.out.println("File error: " + e.getMessage());
+        }
+
+        // ==========================================
+        // 14. EXCEPTION HANDLING
+        // ==========================================
+
+        try {
+
+            // Code that might produce an error
+            int number = 10 / 0;
+
+            System.out.println(number);
+
+        } catch (ArithmeticException e) {
+
+            // Executes when division by zero occurs
+            System.out.println("Cannot divide by zero!");
+
+        } finally {
+
+            // Executes whether an exception occurs or not
+            System.out.println("Exception handling finished.");
+        }
+
+        // ==========================================
+        // 15. RECURSION IMPLEMENTATION
+        // ==========================================
+
+        int number = 5;
+
+        // Calls the recursive factorial method
+        int answer = factorial(number);
+
+        System.out.println("Factorial: " + answer);
+
+        // CLOSE SCANNER
+        input.close();
+
+    }
+}
+```
+
+### Quick syntax reference
+
+These are the important syntax patterns to memorize.
+
+### 1\. Programming logic
+
+| Topic    | Syntax                    |
+| -------- | ------------------------- |
+| If       | if (condition) { }        |
+| Else     | else { }                  |
+| Else if  | else if (condition) { }   |
+| Switch   | switch (value) { }        |
+| For      | for (int i=0; i<5; i++)   |
+| While    | while (condition)         |
+| Do-while | do { } while (condition); |
+
+### 2\. Arrays and ArrayList
+
+| Operation   | Array                  | ArrayList                                 |
+| ----------- | ---------------------- | ----------------------------------------- |
+| Declaration | int[] a = new int[5];  | ArrayList<Integer> a = new ArrayList<>(); |
+| Add         | a[0] = 10;             | a.add(10);                                |
+| Access      | a[0]                   | a.get(0)                                  |
+| Update      | a[0] = 20;             | a.set(0, 20);                             |
+| Remove      | Not directly supported | a.remove(0);                              |
+| Length      | a.length               | a.size()                                  |
+
+### 3\. Methods
+
+| Category                    | Example               |
+| --------------------------- | --------------------- |
+| No parameter, no return     | void display()        |
+| With parameter, no return   | void display(int x)   |
+| No parameter, with return   | int getNumber()       |
+| With parameter, with return | int add(int a, int b) |
+
+Remember:
+
+* Parameter: Variable declared in the method.
+
+* Argument: Actual value passed when calling the method.
+
+* Return: Sends a result back using `return`.
+
+### 4\. File handling and exceptions
+
+| Operation       | Syntax                        |
+| --------------- | ----------------------------- |
+| Write file      | Files.write(path, lines);     |
+| Read file       | Files.readAllLines(path);     |
+| Try             | try { }                       |
+| Catch           | catch (Exception e) { }       |
+| Finally         | finally { }                   |
+| Throw exception | throw new Exception("Error"); |
+
+### 5\. Regex quick reference
+
+| Pattern | Meaning        |
+| ------- | -------------- |
+| \\\\d   | Digit          |
+| \\\\w   | Word character |
+| \\\\s   | Whitespace     |
+| .       | Any character  |
+| +       | One or more    |
+| *       | Zero or more   |
+| {4}     | Exactly four   |
+| [A-Z]   | Uppercase A–Z  |
+| [0-9]   | Digits 0–9     |
+| ^       | Beginning      |
+| $       | End            |
+
+Useful Java methods:
+
+```java
+text.matches("\\d+");       // Entire string matches
+text.split(",");            // Split string
+Pattern.compile("\\d+");    // Compile regex
+matcher.find();             // Find a match
+matcher.matches();          // Match entire input
+```
+
+### 6\. Recursion
+
+The most important pattern to remember:
+
+```java
+static int example(int n) {
+
+    if (n <= 0) {
+        return 0;       // Base case
+    }
+
+    return n + example(n - 1); // Recursive call
+}
+```
+
+Two essential parts:
+
+* Base case – stops the recursion.
+
+* Recursive case – calls the method again with a smaller or changed input.
+
+### How to trace recursion
+
+Example: `factorial(5)`
+
+Recursive calls
+
+* `factorial(5)`
+
+    5 × factorial(4)
+
+* `factorial(4)`
+
+    4 × factorial(3)
+
+* `factorial(3)`
+
+    3 × factorial(2)
+
+* `factorial(2)`
+
+    2 × factorial(1)
+
+* `factorial(1)`
+
+    Base case
+
+    Returns 1
+
+Returning results
+
+```text
+1 × 1 = 1
+2 × 1 = 2
+3 × 2 = 6
+4 × 6 = 24
+5 × 24 = 120
+```
+
+### 120
+
+factorial(5)
+
+### Important reminders for exams
+
+* Java is case-sensitive: `String` is not `string`.
+
+* Most statements end with a semicolon `;`.
+
+* Array indexing starts at `0`.
+
+* Use `.length` for arrays and `.size()` for ArrayLists.
+
+* Use `==` for primitive comparisons and `.equals()` for String content comparisons.
+
+* Always establish a base case in recursion.
+
+* Make sure your braces `{}` are properly matched.
+
+Coverage: This reference follows your syllabus through Week 6, including the Week 7 departmental exam review. OOP and Java Swing are intentionally excluded.
+
+You can use this as your master reference while practicing Java in Eclipse.
+
+
+###EXAMple Program
+
+
+package exercises;
+
+// Declares the package name
+
+import java.io.*;
+// Imports classes needed for file handling
+
+import java.util.*;
+// Imports utility classes such as ArrayList and Scanner
+
+// Main class of the program
+public class file_menu {
+
+    // Creates an ArrayList to temporarily store fruit names
+    static ArrayList<String> fruits = new ArrayList<>();
+
+    // Creates a Scanner object to get user input from the keyboard
+    static Scanner scan = new Scanner(System.in);
+
+    // Method used to save a fruit into the text file
+    static void writeFile(String newFruit) throws Exception {
+
+        // Starts a try block to handle possible errors
+        try {
+
+            // Creates a File object representing fruits.txt
+            File path = new File("fruits.txt");
+
+            // Checks if the file does not exist
+            if (!path.exists()) {
+
+                // Creates a new text file if it does not exist
+                path.createNewFile();
+            }
+
+            // Creates a FileWriter to write data into the file
+            // The true value allows adding data without deleting existing content
+            FileWriter filewriter = new FileWriter(path.getAbsoluteFile(), true);
+
+            // Creates a BufferedWriter to write data efficiently
+            BufferedWriter bufferedwriter = new BufferedWriter(filewriter);
+
+            // Writes the new fruit into the file on a new line
+            bufferedwriter.write("\n" + newFruit);
+
+            // Closes the BufferedWriter after writing
+            bufferedwriter.close();
+
+            // Displays a message indicating that the fruit was saved
+            System.out.println("Saved!");
+
+        // Catches errors that may occur during file writing
+        } catch (IOException e) {
+
+            // Displays the error details
+            e.printStackTrace();
+        }
+
+        // Commented-out statement that is not used
+        // return 0;
+    }
+
+    // Method used to read and display the contents of the text file
+    static void readFile() throws Exception {
+
+        // Creates a Scanner to read the contents of fruits.txt
+        Scanner scanFile = new Scanner(new FileReader("fruits.txt"));
+
+        // Stores the name of the file in a String variable
+        String fileName = "fruits.txt";
+
+        // Opens the file using BufferedReader for reading
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+
+            // Declares a String variable to temporarily store each line
+            String line;
+
+            // Reads each line until the end of the file is reached
+            while ((line = reader.readLine()) != null) {
+
+                // Displays the current line from the file
+                System.out.println(line);
+            }
+
+        // Catches errors that may occur while reading the file
+        } catch (IOException e) {
+
+            // Displays an error message if reading fails
+            System.out.println("Error reading file: " + e.getMessage());
+        }
+
+        // Closes the Scanner used to read the file
+        scanFile.close();
+    }
+
+    // Main method where the program execution begins
+    public static void main(String[] args) {
+
+        // Creates an infinite loop so the menu keeps appearing
+        while (true) {
+
+            // Displays the menu heading
+            System.out.println("------OPTIONS------");
+
+            // Displays option 1 for adding fruits
+            System.out.println("1: Add new items");
+
+            // Displays option 2 for saving fruits into the file
+            System.out.println("2: Save Items");
+
+            // Displays option 3 for viewing saved fruits
+            System.out.println("3: View items");
+
+            // Displays option 0 for exiting the program
+            System.out.println("0: Quit");
+
+            // Asks the user to enter a menu choice
+            System.out.print("Enter choice:");
+
+            // Reads the integer entered by the user
+            int choice = scan.nextInt();
+
+            // Checks which menu option the user selected
+            switch (choice) {
+
+                // Executes when the user selects option 1
+                case 1: {
+
+                    // Asks the user to enter a fruit name
+                    System.out.print("Enter new fruit:");
+
+                    // Reads the fruit name entered by the user
+                    String newfruit = scan.next();
+
+                    // Adds the entered fruit to the ArrayList
+                    fruits.add(newfruit);
+
+                    // Displays a confirmation message
+                    System.out.println("New fruit added");
+
+                    // Stops executing case 1
+                    break;
+                }
+
+                // Executes when the user selects option 2
+                case 2:
+
+                    // Loops through every fruit stored in the ArrayList
+                    for (String newFruit : fruits)
+
+                        // Calls writeFile() to save each fruit into fruits.txt
+                        writeFile(newFruit);
+
+                    // Removes all fruits from the ArrayList after saving
+                    fruits.clear();
+
+                    // Stops executing case 2
+                    break;
+
+                // Executes when the user selects option 3
+                case 3:
+
+                    // Calls readFile() to display the saved fruits
+                    readFile();
+
+                    // Stops executing case 3
+                    break;
+
+                // Executes when the user selects option 0
+                case 0:
+
+                    // Displays a goodbye message
+                    System.out.print("Thank you!");
+
+                    // Terminates the program
+                    System.exit(0);
+
+                    // Empty statement; has no effect
+                    ;
+
+                // Executes if the user enters an invalid choice
+                default:
+
+                    // Displays an invalid choice message
+                    System.out.print("Invalid choice");
+            }
+        }
+    }
+}
